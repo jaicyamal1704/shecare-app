@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SHEcare - Women Safety</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 330px;
+            padding: 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            background: #ff2e63;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .sos-btn {
+            background: red;
+            color: white;
+            border: none;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            font-size: 30px;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        button {
+            background: #ff2e63;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Women Safety - SHEcare</h2>
+    <p>One Tap. Instant Protection.</p>
+
+    <button class="sos-btn" onclick="activateSOS()">SOS</button><br>
+
+    
+  <button onclick="sendLocation()">Send Location</button>
+<br>
+
+
+
+    <button onclick="startVoice()">Activate Voice Trigger</button><br>
+
+    <button onclick="callParent()">Call Parent</button>
+</div>
+
+<!-- 🔊 Siren Audio -->
+<audio id="siren" src="C:\Users\pradeepa\Downloads\siren.mp3.mp3"loop></audio>
+
+<script>
+
+let parentNumber = "919876543210";
+function activateSOS() {
+
+    // 🔊 Play Siren
+    var siren = document.getElementById("siren");
+    siren.play();
+if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(function(position) {
+
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            let message = "🚨 Emergency! I need help. My Live Location: https://www.google.com/maps?q=" 
+                          + lat + "," + lon;
+
+            let whatsappURL = "https://wa.me/" + parentNumber + 
+                              "?text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+
+        }, function(error){
+            alert("Location access denied. Please allow location.");
+        });
+
+    } else {
+        alert("Geolocation not supported in this browser.");
+    }
+}
+
+
+function sendLocation() {
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(function(position) {
+
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            let message = 
+            "📍 My Current Location:\n" +
+            "https://www.google.com/maps?q=" 
+            + lat + "," + lon;
+
+            let whatsappURL = 
+            "https://wa.me/" + parentNumber + 
+            "?text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+
+        }, function(){
+            alert("Please allow location access.");
+        });
+
+    } else {
+        alert("Geolocation not supported.");
+    }
+}
+
+
+
+// 🎤 Voice Trigger
+function startVoice() {
+
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition not supported in this browser.");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+
+    recognition.onstart = function() {
+        alert("🎤 Voice Activated! Say 'HELP' or 'SOS'");
+    };
+
+    recognition.onresult = function(event) {
+        let speech = event.results[0][0].transcript.toLowerCase();
+
+        if (speech.includes("help") || speech.includes("sos")) {
+            activateSOS();
+        } else {
+            alert("Voice not recognized as emergency.");
+        }
+    };
+
+    recognition.start();
+}
+
+
+// 📞 Call Parent
+function callParent() {
+    window.location.href = "tel:916379310501"; // 🔴 CHANGE NUMBER
+}
+
+</script>
+
+</body>
+</html>

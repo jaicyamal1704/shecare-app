@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SHEcare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .phone {
+      width: 350px;
+      height: 650px;
+      background: white;
+      border-radius: 35px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo {
+      width: 140px;
+      margin-bottom: 20px;
+    }
+
+    .app-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: #e91e63;
+      margin-bottom: 30px;
+    }
+
+    .start-btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background: #e91e63;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .start-btn:hover {
+      background: #c2185b;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="phone">
+
+  <img src="logo.png" class="logo" alt="SHEcare Logo">
+
+  <div class="app-name">SHEcare</div>
+
+  <button class="start-btn" onclick="goToHome()">Get Started</button>
+
+</div>
+
+<script>
+  function goToHome() {
+    window.location.href = "home.html";
+  }
+</script>
+
+</body>
+</html>
